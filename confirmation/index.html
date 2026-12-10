@@ -4,23 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Adresse e-mail confirmée · CFI Football</title>
+<title>CFI Football</title>
 <style>
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f0f4fd;color:#0b1b3f;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
-main{max-width:440px;background:#fff;border:1px solid #d5dcef;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 6px 24px rgba(11,27,63,.08)}
+main{max-width:440px;width:100%;background:#fff;border:1px solid #d5dcef;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 6px 24px rgba(11,27,63,.08)}
 .ok{width:64px;height:64px;border-radius:50%;background:#1a8f4c;color:#fff;font-size:36px;line-height:64px;margin:0 auto 14px}
 h1{font-size:24px;margin:0 0 10px}
 p{margin:0 0 10px;line-height:1.5}
 .small{font-size:14px;opacity:.75}
+input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #b9c4e3;border-radius:10px;font-size:16px;margin:8px 0}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#133ba0;color:#fff;font-size:16px;font-weight:700;margin-top:6px}
+.err{color:#b3261e;font-size:14px;min-height:18px}
+.hide{display:none}
 </style>
 </head>
 <body>
 <main>
-  <div class="ok" aria-hidden="true">✓</div>
-  <h1>Adresse e-mail confirmée</h1>
-  <p>Ton compte CFI Football est activé.</p>
-  <p><b>Retourne dans l’application CFI Football</b> et connecte-toi avec ton adresse e-mail et ton mot de passe.</p>
-  <p class="small">Tu peux fermer cette page. Une question : beloubef@gmail.com</p>
+  <section id="vOk">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h1>Adresse e-mail confirmée</h1>
+    <p>Ton compte CFI Football est activé.</p>
+    <p><b>Retourne dans l’application CFI Football</b> et connecte-toi avec ton adresse e-mail et ton mot de passe.</p>
+    <p class="small">Tu peux fermer cette page.</p>
+  </section>
+  <section id="vReset" class="hide">
+    <h1>Nouveau mot de passe</h1>
+    <p>Choisis un nouveau mot de passe pour ton compte CFI Football (8 caractères minimum).</p>
+    <form id="f">
+      <input id="p1" type="password" minlength="8" autocomplete="new-password" placeholder="Nouveau mot de passe" required>
+      <input id="p2" type="password" minlength="8" autocomplete="new-password" placeholder="Confirme le mot de passe" required>
+      <p class="err" id="e" role="alert"></p>
+      <button id="go" type="submit">Enregistrer</button>
+    </form>
+  </section>
+  <section id="vDone" class="hide">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h1>Mot de passe modifié</h1>
+    <p><b>Retourne dans l’application CFI Football</b> et connecte-toi avec ton nouveau mot de passe.</p>
+  </section>
 </main>
+<script type="module">
+// Page publique : la clé « publishable » est faite pour être visible côté navigateur.
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb = createClient("https://cnqkfizzbdwppggozuyz.supabase.co", "sb_publishable_lZvh-iPvMppfiGD4AHUZlg_4LBnXRkb", { auth: { persistSession: false, detectSessionInUrl: true } });
+const $ = id => document.getElementById(id), show = id => { for (const v of ["vOk","vReset","vDone"]) $(v).classList.toggle("hide", v !== id); };
+const isRecovery = /type=recovery/.test(location.hash + location.search);
+if (isRecovery) { show("vReset"); document.title = "Nouveau mot de passe · CFI Football"; } else document.title = "Adresse e-mail confirmée · CFI Football";
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault(); const e = $("e"); e.textContent = "";
+  if ($("p1").value.length < 8) { e.textContent = "8 caractères minimum."; return; }
+  if ($("p1").value !== $("p2").value) { e.textContent = "Les deux mots de passe sont différents."; return; }
+  $("go").disabled = true;
+  const { error } = await sb.auth.updateUser({ password: $("p1").value });
+  if (error) { e.textContent = /expired|session|token/i.test(error.message) ? "Ce lien a expiré : redemande un e-mail depuis l’application." : "Impossible de modifier le mot de passe. Réessaie."; $("go").disabled = false; return; }
+  show("vDone");
+});
+</script>
 </body>
 </html>
