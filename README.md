@@ -1,6 +1,6 @@
 # Politique de confidentialité — CFI Football
 
-*Dernière mise à jour : 11 décembre 2026*
+*Dernière mise à jour : 12 décembre 2026*
 
 CFI Football collecte uniquement les données nécessaires au fonctionnement de votre compte et de votre progression. Aucune donnée n'est vendue ni utilisée à des fins publicitaires.
 
@@ -10,10 +10,10 @@ Karim Belounis, entrepreneur individuel. Contact : beloubef@gmail.com. L'applica
 
 ## Données collectées
 
-- Compte : adresse e-mail et identifiant de connexion.
+- Compte : nom (saisi à l'inscription), adresse e-mail et identifiant de connexion.
 - Progression : réponses aux questionnaires, scores, modules débloqués.
 - Messagerie : les messages que vous envoyez à l'éditeur depuis l'application (question, signalement d'une erreur dans une question, achat ou accès) et ses réponses. Seuls vous et l'éditeur y avez accès.
-- Achats : Apple confirme l'achat d'un module à l'application, via RevenueCat. Nous enregistrons uniquement le module acheté. Nous n'avons accès à aucune donnée bancaire.
+- Achats : Apple (App Store) ou Google (Google Play) confirme l'achat d'un module à l'application, via RevenueCat. Nous enregistrons uniquement le module acheté. Nous n'avons accès à aucune donnée bancaire.
 - L'essai gratuit de 3 questions ne demande aucun compte et n'enregistre aucune donnée.
 - Aucune géolocalisation, aucun suivi publicitaire, aucun partage avec des annonceurs.
 
@@ -25,8 +25,8 @@ Créer et gérer votre compte, sauvegarder votre progression, débloquer les mod
 
 - Supabase héberge les données du compte, de la progression et de la messagerie (Union européenne).
 - Brevo envoie les e-mails de confirmation de compte.
-- Apple gère les paiements via l'App Store.
-- RevenueCat vérifie les achats auprès d'Apple et nous transmet la liste des modules achetés, associée à votre identifiant de compte.
+- Apple (App Store) ou Google (Google Play) gère les paiements, selon l'appareil utilisé.
+- RevenueCat vérifie les achats auprès d'Apple ou de Google et nous transmet la liste des modules achetés, associée à votre identifiant de compte.
 
 ## Conservation et suppression
 
