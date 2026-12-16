@@ -1,12 +1,12 @@
 # Politique de confidentialité — CFI Football
 
-*Dernière mise à jour : 12 décembre 2026*
+*Dernière mise à jour : 16 décembre 2026*
 
 CFI Football collecte uniquement les données nécessaires au fonctionnement de votre compte et de votre progression. Aucune donnée n'est vendue ni utilisée à des fins publicitaires.
 
 ## Éditeur
 
-Karim Belounis, entrepreneur individuel. Contact : beloubef@gmail.com. L'application est indépendante : elle n'est pas affiliée à la Fédération française de football et ne délivre aucun diplôme.
+WORLD APPS, établissement de Karim Belounis EI – WORLD APPS (entrepreneur individuel, SIREN 454 036 963), 7 rue de la Gayonne, 34500 Béziers. Contact : beloubef@gmail.com. L'application est indépendante : elle n'est pas affiliée à la Fédération française de football et ne délivre aucun diplôme.
 
 ## Données collectées
 
